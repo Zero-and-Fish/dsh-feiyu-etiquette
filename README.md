@@ -119,6 +119,7 @@ API（客户端用，也可 curl）：
 
 1. **llama-server**（llama.cpp 的 OpenAI 兼容服务端）：从 <https://github.com/ggml-org/llama.cpp/releases> 下载 Windows 预编译包（`bin-win-vulkan-x64` 或 `bin-win-cpu-x64`），解压后把 `llama-server.exe` 放进插件的 `launcher/` 目录。
 2. **模型**：`qwen3-merged-aigc_zhv3-Q4_K_M.gguf`（1.1 GB），从 HuggingFace `skskk/aigc-rewriter` 或镜像站下载，放进插件的 `models/` 目录。
+   - 原版权重（bf16 safetensors，3.2 GiB，供自行转换/自建服务）：ModelScope <https://www.modelscope.cn/models/ZeroAndFish/aigc-rewriter-original>。
 
 无界面启动（备用）：
 
@@ -149,7 +150,7 @@ launcher\启动改写器-压缩版.cmd     :: 8181，Q4_K_M，有 GPU 就用 GPU
   手动预启的服务，服务没起就 block（fail-closed）；
 - `service.idleStopAfterMs`：改写完成后多久停服务，`0`（默认）= 立即停，`>0` = 空闲 N ms 后停；
 - `rewriter.enabled`：默认 `false`，手动改 `true` 才允许改写放行；
-- `rewriter.backend`：只支持 `compressed`（压缩版 Q4_K_M，8181）。原版模型已弃用，
+- `rewriter.backend`：只支持 `compressed`（压缩版 Q4_K_M，8181）。原版后端已不再内置（原版权重见上方 ModelScope 链接，供自行转换/自建服务），
   写成其他值会校验报错，运行时按非法 backend 走 `rewriter_error`（fail-closed 不变）；
 - `rewriter.timeoutMs`：总超时预算（100..600000ms），**含重试与退避在内**（SKILL 5.4 口径）；
 - `rewriter.maxRetries`：只对连接失败 / 429 / 5xx 重试（0..5）；
