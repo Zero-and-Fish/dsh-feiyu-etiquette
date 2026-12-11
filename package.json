@@ -1,0 +1,57 @@
+{
+  "name": "dsh-feiyu-etiquette",
+  "version": "0.1.0",
+  "private": false,
+  "description": "肥鱼社交礼仪：评论发出去之前先判断。先看视频是否与肥鱼相关，再看评论三档；二创必须经改写器改写，改写器默认关闭、失败即闭嘴（fail-closed）。设置页可手动启动小模型。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./lib/*": "./lib/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/",
+    "cordis.patch.yml",
+    "skills/",
+    "config.example.json",
+    "README.md",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "bilibili",
+    "etiquette",
+    "fail-closed"
+  ],
+  "meta": {
+    "title": "肥鱼社交礼仪",
+    "description": "评论发送前的两次判断：先看视频是否与肥鱼相关，再看评论三档；二创必须改写、无关视频默认闭嘴，改写器默认关闭、任何失败一律 block（fail-closed）。设置页可手动启动小模型。"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}

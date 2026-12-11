@@ -1,0 +1,59 @@
+{
+  "video": {
+    "relevantKeywords": ["肥鱼", "鲸鱼娘", "鱼八股", "二创", "DeepSeek", "大模型", "插件", "开源"],
+    "patterns": ["\\bai\\b", "\\bapi\\b"],
+    "relevantPolicy": "allow",
+    "unrelatedPolicy": "block"
+  },
+  "classify": {
+    "order": ["strongTech", "fanwork", "unrelated"],
+    "default": "unrelated",
+    "strongTech": {
+      "keywords": ["DeepSeek", "大模型", "插件", "开源", "代码"],
+      "patterns": ["\\bai\\b", "\\bapi\\b", "\\bgit\\b", "\\brust\\b"],
+      "rules": ""
+    },
+    "fanwork": {
+      "keywords": ["肥鱼", "鲸鱼娘", "鱼八股", "二创", "铁盆"],
+      "patterns": ["鲸鱼.{0,2}娘"],
+      "rules": ""
+    },
+    "unrelated": {
+      "keywords": [],
+      "patterns": [],
+      "rules": ""
+    }
+  },
+  "rewriter": {
+    "enabled": false,
+    "backend": "compressed",
+    "compressed": {
+      "baseUrl": "http://127.0.0.1:8181",
+      "model": "qwen3-merged-aigc_zhv3-Q4_K_M.gguf",
+      "apiKey": ""
+    },
+    "timeoutMs": 30000,
+    "maxRetries": 1,
+    "validation": {
+      "minChars": 1,
+      "maxChars": 2000,
+      "minRatio": 0.5,
+      "maxRatio": 1.6,
+      "ngram": 4,
+      "maxCopyRatio": 0.8,
+      "prompt": ""
+    }
+  },
+  "audit": {
+    "enabled": true,
+    "includeText": false,
+    "maxBodyChars": 200
+  },
+  "service": {
+    "port": 8181,
+    "startupTimeoutMs": 60000,
+    "modelFile": "qwen3-merged-aigc_zhv3-Q4_K_M.gguf",
+    "autoStart": true,
+    "idleStopAfterMs": 0
+  }
+}

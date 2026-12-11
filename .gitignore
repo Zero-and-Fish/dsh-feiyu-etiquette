@@ -1,0 +1,10 @@
+node_modules/
+_pack/
+launcher/*.exe
+launcher/*.dll
+launcher/*.json
+models/*.gguf
+*.log
+*.bak*
+.DS_Store
+.env

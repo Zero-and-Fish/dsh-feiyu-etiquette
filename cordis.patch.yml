@@ -1,0 +1,8 @@
+# dsh-feiyu-etiquette bundle patch：把本插件插进 profile 的层栈。
+#
+# 注意：插件行那一行（`id: 值`）不能写行尾注释——DSH 商城预检用正则抓该行的值并
+# 要求其后直接换行，行尾注释会让它抓不到 entry id（坑来自 dsh-pet 的 patch 文件，
+# dsh-bili-gate 同款写法）。下面 `id:` 与 `name:` 两行都保持裸值。
+- insert:
+    - id: dsh-feiyu-etiquette
+      name: 'dsh-feiyu-etiquette'

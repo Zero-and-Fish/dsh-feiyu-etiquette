@@ -1,0 +1,30 @@
+# NOTICE — dsh-feiyu-etiquette（肥鱼社交礼仪）
+
+本插件以 MIT 许可证发布，版权归 肥鱼重工（Feiyu Heavy Industries），见 `LICENSE`。
+
+本插件本身不含模型权重。改写器能力依赖以下第三方组件与模型，使用前请阅读各自的许可：
+
+## 1. llama.cpp（推理后端，可选组件）
+
+- 项目：https://github.com/ggml-org/llama.cpp
+- 许可：MIT License
+- 说明：本机验证使用预编译包 `llama-b8721-bin-win-vulkan-x64`（build b8783-e21cdc11a），
+  仅放在 `launcher/` 同级目录使用，不随本仓库分发二进制。
+
+## 2. 改写器模型 `qwen3-merged-aigc_zhv3`
+
+- 来源：HuggingFace `skskk/aigc-rewriter`（模型卡标注 MIT；训练仓库与模型卡指向同一仓库，
+  仓库内无 LICENSE 文件，以 HF 标签 MIT 为准）。
+- 本仓库**不分发模型权重**：仓库单文件上限 100 MiB，模型 1.1 GB / 3.4 GB 均超限。
+  压缩版（Q4_K_M）可通过 HuggingFace / 网盘获取；原版（f16）由用户自行从 bf16 safetensors 转换。
+- 模型是否允许再分发，以 HF 模型卡与训练仓库的最新声明为准。
+
+## 3. Qwen3 基座模型
+
+- 项目：https://huggingface.co/Qwen
+- 说明：改写器模型由 Qwen3-1.7B 微调而来，基座许可遵循 Qwen 系列模型许可（Apache-2.0），
+  详见基座模型卡。
+
+## 4. DSH（DeepSeek Harness）
+
+- 本插件是第三方插件，通过 `cordis.patch.yml` 接入 DSH，不包含 DSH 源码。
